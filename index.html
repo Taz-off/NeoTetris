@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#081018" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="NEO TETRIS" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>NEO TETRIS</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="game-screen" aria-label="Jeu Mobile Neon Stack">
+        <header class="top-bar">
+          <h1>NEO TETRIS</h1>
+          <div class="top-actions">
+            <button id="play-button" class="icon-button" type="button" aria-label="Pause ou jouer">▶</button>
+            <button id="restart-button" class="icon-button" type="button" aria-label="Recommencer">↻</button>
+            <button id="settings-button" class="icon-button" type="button" aria-label="Paramètres">⚙</button>
+          </div>
+        </header>
+
+        <section class="hud-panel" aria-label="Score, prochain bloc et record">
+          <div class="hud-card hud-card--score">
+            <span>Score</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="hud-card hud-card--next">
+            <span>Next</span>
+            <strong id="next-piece-label">--</strong>
+            <div id="preview-grid" class="preview-grid" aria-label="Prochain bloc"></div>
+          </div>
+          <div class="hud-card hud-card--record">
+            <span>Record</span>
+            <strong id="best-score-value">0</strong>
+          </div>
+        </section>
+
+        <section class="playfield-panel">
+          <div class="board-frame" aria-label="Grille de jeu tactile">
+            <div id="board-grid" class="board-grid"></div>
+            <div id="ghost-layer" class="piece-layer"></div>
+            <div id="effect-layer" class="piece-layer"></div>
+            <div id="active-layer" class="piece-layer"></div>
+          </div>
+
+          <div id="overlay" class="glass-overlay">
+            <div class="glass-overlay__card">
+              <p class="eyebrow" id="overlay-eyebrow">NEO TETRIS</p>
+              <h2 id="overlay-title">Prêt à jouer</h2>
+              <p class="overlay-text" id="overlay-text">
+                Tetris mobile néon, ghost piece, score et paramètres sauvegardés.
+              </p>
+              <div id="overlay-stats" class="overlay-stats hidden">
+                <div>
+                  <span>Meilleur score</span>
+                  <strong id="overlay-best-score">0</strong>
+                </div>
+                <div>
+                  <span>Lignes</span>
+                  <strong id="overlay-lines">0</strong>
+                </div>
+              </div>
+              <div class="overlay-actions">
+                <button id="overlay-primary" class="primary-button" type="button">Jouer</button>
+                <button id="overlay-secondary" class="secondary-button" type="button">Paramètres</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="touch-controls" aria-label="Contrôles tactiles">
+          <button id="mobile-rotate-button" class="control-button control-button--primary" type="button">
+            <span>↻</span>
+            <strong>ROTATE</strong>
+          </button>
+          <button id="mobile-drop-button" class="control-button" type="button">
+            <span>↓</span>
+            <strong>DROP</strong>
+          </button>
+        </section>
+
+        <div class="runtime-status" aria-live="polite">
+          <span id="score-badge">Prêt</span>
+          <span id="lines-value">0</span>
+          <span id="level-value">1</span>
+          <span id="speed-mode-label">Dynamique</span>
+          <span id="interval-value">900 ms</span>
+        </div>
+      </main>
+
+      <aside id="settings-panel" class="settings-panel" aria-label="Paramètres">
+        <div class="settings-panel__header">
+          <button id="close-settings-button" class="icon-button" type="button" aria-label="Retour au jeu">
+            ←
+          </button>
+          <h2>PARAMÈTRES</h2>
+        </div>
+
+        <section class="settings-card">
+          <div class="settings-card__title">
+            <span>⌁</span>
+            <h3>Rythme</h3>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-row">
+              <span>
+                <strong>Vitesse selon le score</strong>
+                <small>Accélère la chute quand le score augmente.</small>
+              </span>
+              <input id="setting-progressive-speed" type="checkbox" />
+            </label>
+            <label class="setting-slider" for="setting-score-speed-power">
+              <span>Puissance <strong id="setting-score-speed-power-value">3</strong>/5</span>
+              <input id="setting-score-speed-power" type="range" min="1" max="5" step="1" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-row">
+              <span>
+                <strong>Vitesse selon les blocs posés</strong>
+                <small>Accélère la chute quand des blocs sont posés.</small>
+              </span>
+              <input id="setting-progressive-blocks-speed" type="checkbox" />
+            </label>
+            <label class="setting-slider" for="setting-blocks-speed-power">
+              <span>Puissance <strong id="setting-blocks-speed-power-value">3</strong>/5</span>
+              <input id="setting-blocks-speed-power" type="range" min="1" max="5" step="1" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-row">
+              <span>
+                <strong>Vitesse selon la durée</strong>
+                <small>Accélère la chute pendant les minutes jouées.</small>
+              </span>
+              <input id="setting-progressive-time-speed" type="checkbox" />
+            </label>
+            <label class="setting-slider" for="setting-time-speed-power">
+              <span>Puissance <strong id="setting-time-speed-power-value">3</strong>/5</span>
+              <input id="setting-time-speed-power" type="range" min="1" max="5" step="1" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card__title">
+            <span>✦</span>
+            <h3>Animations</h3>
+          </div>
+          <label class="setting-row">
+            <span>
+              <strong>Animations</strong>
+              <small>Apparitions, flashs de lignes et traînées de hard drop.</small>
+            </span>
+            <input id="setting-animations" type="checkbox" />
+          </label>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-card__title">
+            <span>◉</span>
+            <h3>Feedback</h3>
+          </div>
+          <label class="setting-row">
+            <span>
+              <strong>Vibration haptique</strong>
+              <small>Retour tactile lors des actions rapides.</small>
+            </span>
+            <input id="setting-haptics" type="checkbox" />
+          </label>
+          <label class="setting-row">
+            <span>
+              <strong>Son</strong>
+              <small>Petits effets arcade synthétiques.</small>
+            </span>
+            <input id="setting-sound" type="checkbox" />
+          </label>
+        </section>
+
+        <section class="settings-card settings-card--record">
+          <div class="settings-card__title">
+            <span>◆</span>
+            <h3>Record</h3>
+          </div>
+          <button id="reset-record-button" class="record-reset-button" type="button">
+            Réinitialiser le record
+          </button>
+        </section>
+      </aside>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>

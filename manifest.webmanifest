@@ -1,0 +1,19 @@
+{
+  "name": "NEO TETRIS",
+  "short_name": "NEO TETRIS",
+  "description": "Jeu Tetris mobile futuriste avec interface cyan neon.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081018",
+  "theme_color": "#081018",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

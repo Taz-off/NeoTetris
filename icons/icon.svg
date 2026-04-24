@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NEO TETRIS">
+  <rect width="512" height="512" rx="96" fill="#081018"/>
+  <rect x="48" y="48" width="416" height="416" rx="56" fill="#0d1623" stroke="#67e8f9" stroke-width="10"/>
+  <g fill="#67e8f9" stroke="#dffcff" stroke-width="6">
+    <rect x="148" y="128" width="72" height="72" rx="10"/>
+    <rect x="226" y="128" width="72" height="72" rx="10"/>
+    <rect x="148" y="206" width="72" height="72" rx="10"/>
+    <rect x="226" y="206" width="72" height="72" rx="10"/>
+    <rect x="304" y="284" width="72" height="72" rx="10"/>
+    <rect x="226" y="284" width="72" height="72" rx="10"/>
+    <rect x="148" y="284" width="72" height="72" rx="10"/>
+  </g>
+  <text x="256" y="410" text-anchor="middle" fill="#f7f8fb" font-family="Arial Black, Arial, sans-serif" font-size="48" letter-spacing="6">NEO</text>
+</svg>
